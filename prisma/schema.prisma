@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  role      String   @default("CLIENT_STAFF")
+  company   String
+  phone     String?
+  siteId    String?
+  site      Site?    @relation(fields: [siteId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  assignedIncidents Incident[]      @relation("AssignedIncidents")
+  createdIncidents  Incident[]      @relation("CreatedIncidents")
+  histories         IncidentHistory[]
+}
+
+model Site {
+  id        String   @id @default(cuid())
+  name      String
+  code      String   @unique
+  company   String
+  address   String
+  phone     String?
+  manager   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users     User[]
+  assets    Asset[]
+  incidents Incident[]
+}
+
+model Asset {
+  id           String    @id @default(cuid())
+  name         String
+  category     String
+  manufacturer String?
+  model        String?
+  serialNo     String?
+  location     String?
+  status       String    @default("NORMAL")
+  installDate  DateTime?
+  warrantyDate DateTime?
+  note         String?
+  siteId       String
+  site         Site      @relation(fields: [siteId], references: [id])
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  incidents    Incident[]
+}
+
+model Incident {
+  id            String    @id @default(cuid())
+  ticketNo      String    @unique
+  title         String
+  description   String
+  priority      String    @default("NORMAL")
+  status        String    @default("RECEIVED")
+  category      String
+  siteId        String
+  site          Site      @relation(fields: [siteId], references: [id])
+  assetId       String?
+  asset         Asset?    @relation(fields: [assetId], references: [id])
+  assigneeId    String?
+  assignee      User?     @relation("AssignedIncidents", fields: [assigneeId], references: [id])
+  createdById   String
+  createdBy     User      @relation("CreatedIncidents", fields: [createdById], references: [id])
+  scheduledDate DateTime?
+  completedAt   DateTime?
+  signature     String?
+  signedBy      String?
+  resolution    String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  histories     IncidentHistory[]
+}
+
+model IncidentHistory {
+  id         String   @id @default(cuid())
+  incidentId String
+  incident   Incident @relation(fields: [incidentId], references: [id])
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  action     String
+  note       String?
+  createdAt  DateTime @default(now())
+}
