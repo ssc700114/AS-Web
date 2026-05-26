@@ -1,0 +1,50 @@
+[
+  {
+    "equipment_id": "EQ-001",
+    "name": "압축기 #1",
+    "type": "compressor",
+    "location": "1공장 A구역"
+  },
+  {
+    "equipment_id": "EQ-002",
+    "name": "펌프 #1",
+    "type": "pump",
+    "location": "1공장 B구역"
+  },
+  {
+    "equipment_id": "EQ-003",
+    "name": "모터 #1",
+    "type": "motor",
+    "location": "2공장 A구역"
+  },
+  {
+    "equipment_id": "EQ-004",
+    "name": "컨베이어 #1",
+    "type": "conveyor",
+    "location": "2공장 B구역"
+  },
+  {
+    "equipment_id": "EQ-005",
+    "name": "냉각기 #1",
+    "type": "cooler",
+    "location": "3공장 A구역"
+  },
+  {
+    "equipment_id": "EQ-006",
+    "name": "압축기 #2",
+    "type": "compressor",
+    "location": "1공장 C구역"
+  },
+  {
+    "equipment_id": "EQ-007",
+    "name": "펌프 #2",
+    "type": "pump",
+    "location": "3공장 B구역"
+  },
+  {
+    "equipment_id": "EQ-008",
+    "name": "발전기 #1",
+    "type": "generator",
+    "location": "전기실"
+  }
+]
