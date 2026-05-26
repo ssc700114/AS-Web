@@ -1,0 +1,15 @@
+# Dependencies
+frontend/node_modules/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Runtime/generated backend state
+backend/data/
+*.sqlite
+*.db
+
+# Local environment
+.env
+.venv/
